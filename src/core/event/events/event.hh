@@ -61,6 +61,9 @@ namespace core
                 case EventType::SOURCE_START:
                     os << "SOURCE_START";
                     break;
+                case EventType::SOURCE_FAIL:
+                    os << "SOURCE_FAIL";
+                    break;
                 }
 
             return os;

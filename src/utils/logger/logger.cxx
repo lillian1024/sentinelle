@@ -1,5 +1,6 @@
 #include "logger.hh"
 
+#include <climits>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -9,12 +10,10 @@
 #include <sstream>
 #include <string>
 
-<<<<<<< HEAD
-#define OPEN_CV_CATEGORY_NAME "OpenCV"
-=======
 #include "utils/config/config-manager.hh"
 #include "utils/thread/thread-manager.hh"
->>>>>>> 558fe03dc76e055d850491f602630b2e40621691
+
+#define OPEN_CV_CATEGORY_NAME "OpenCV"
 
 namespace utils
 {
