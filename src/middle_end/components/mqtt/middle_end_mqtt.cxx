@@ -471,6 +471,14 @@ namespace middle_end
             {
                 handleSourceStartEvent(*source_start_event);
             }
+
+            auto* source_fail_event =
+                dynamic_cast<core::event::modules::SourceFailEvent*>(&event);
+
+            if (source_fail_event != nullptr)
+            {
+                handleSourceFailEvent(*source_fail_event);
+            }
         }
 
         void MiddleEndMQTT::HandleDeviceCommand(std::string device_name,

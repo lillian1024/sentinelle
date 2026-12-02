@@ -1,5 +1,6 @@
 ARG BASE_IMAGE=lilian1024/opencv:4.x
 ARG ENABLE_ADDITIONAL_GCC=false
+ARG BUILD_TYPE=DEBUG
 
 FROM ${BASE_IMAGE}
 
@@ -26,7 +27,9 @@ RUN ["mkdir", "build"]
 
 WORKDIR /app/sentinelle-src
 
-RUN ["cmake", "-D", "CMAKE_BUILD_TYPE=DEBUG", "-B", "build"]
+ARG BUILD_TYPE
+
+RUN cmake -D CMAKE_BUILD_TYPE=$BUILD_TYPE -B build
 RUN ["cmake", "--build", "build", "-j", "18"]
 
 WORKDIR /app/sentinelle
