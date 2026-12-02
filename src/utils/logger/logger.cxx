@@ -4,10 +4,13 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <opencv2/core/utils/logger.defines.hpp>
 #include <optional>
 #include <ostream>
 #include <sstream>
 #include <string>
+
+#define OPEN_CV_CATEGORY_NAME "OpenCV"
 
 namespace utils
 {
@@ -64,6 +67,8 @@ namespace utils
             sb << logging_level;
 
             Log("Logger", sb.str(), LogLevel::INFO);
+
+            installOpenCvLogging();
         }
 
         Logger::Logger()
@@ -95,6 +100,51 @@ namespace utils
             buf = file_stream->rdbuf();
 
             return buf;
+        }
+
+        static void openCVCustomLog(cv::utils::logging::LogLevel level, const char* msg)
+        {
+            if (!msg) return;                       // args can be null
+            switch (level) {
+                case cv::utils::logging::LOG_LEVEL_FATAL:
+                    Logger::Logger::instance().Log(OPEN_CV_CATEGORY_NAME, msg, Logger::LogLevel::CRITICAL);
+                    break;
+                case cv::utils::logging::LOG_LEVEL_ERROR:
+                    Logger::Logger::instance().Log(OPEN_CV_CATEGORY_NAME, msg, Logger::LogLevel::ERROR);
+                    break;
+                case cv::utils::logging::LOG_LEVEL_WARNING:
+                    Logger::Logger::instance().Log(OPEN_CV_CATEGORY_NAME, msg, Logger::LogLevel::WARNING);
+                    break;
+                case cv::utils::logging::LOG_LEVEL_INFO:
+                    Logger::Logger::instance().Log(OPEN_CV_CATEGORY_NAME, msg, Logger::LogLevel::INFO);
+                    break;
+                default:
+                    Logger::Logger::instance().Log(OPEN_CV_CATEGORY_NAME, msg, Logger::LogLevel::TRACE);
+                    break;
+            }
+        }
+
+        static void openCVCustomLogEx(cv::utils::logging::LogLevel level, const char* tag,
+                                 const char*, int,
+                                 const char*, const char* msg)
+        {
+            if (!msg) return;
+            std::string text = "";
+            if (tag)
+            {
+                text += std::string("[") + tag + std::string("]");
+            }
+
+            text += msg;
+
+            openCVCustomLog(level, text.c_str());
+        }
+
+        void Logger::installOpenCvLogging()
+        {
+            cv::utils::logging::setLogLevel(cv::utils::logging::LOG_LEVEL_INFO);
+            cv::utils::logging::internal::replaceWriteLogMessage(openCVCustomLog);
+            cv::utils::logging::internal::replaceWriteLogMessageEx(openCVCustomLogEx);
         }
     }
 }

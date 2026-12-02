@@ -63,6 +63,8 @@ namespace utils
                 void LogPlain(std::string message);
                 void LogPlain(std::string message, LogLevel level);
             protected:
+                void installOpenCvLogging();
+
                 std::streambuf* getLogFileBuffer();
 
                 LogLevel logging_level;
